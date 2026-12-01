@@ -91,12 +91,23 @@ Ejemplo de la guía (simulación, no datos del equipo): 12 / 3 = 4 días; 4 / 3 
 
 La franja de abiertas no distingue To Do, In Progress o In Review; no permite identificar cuellos de botella de una columna. No es el CFD oficial de Projects. Las tareas retiradas del tablero siguen siendo Issues abiertas; no se reinterpretan como trabajo terminado.
 
-## 7. Evidencia pendiente en GitHub Projects
+## 7. Evidencia de GitHub Projects
 
-Abrir [el tablero oficial](https://github.com/users/darwinvf2765/projects/1). Revisar los campos Status, Iteration y Story Points (o Size numérico). En Insights, configurar un gráfico de puntos terminados agrupados por iteración y un gráfico histórico de área apilada por Status cuando estén disponibles. Registrar filtro, rango y captura; obtener fechas de In Progress del historial y confirmar DoD por HU. Si no hay tres Sprints o historial suficiente, registrar la limitación, sin reconstruir estados no observados.
+El 30/11/2026 (hora Colombia) se verificó en la interfaz de Insights el gráfico [Flujo acumulado - SATE-UNIAJC](https://github.com/users/darwinvf2765/projects/1/insights/2?period=max), con Layout = Stacked area, X-axis = Time, Y-axis = Count of items y periodo Max, sin filtro adicional.
+
+| Fecha | Completed | Open |
+|---|---:|---:|
+| 16/10/2026 | 0 | 3 |
+| 18/10/2026 | 3 | 0 |
+| 14/11/2026 | 7 | 0 |
+| Último punto visible | 7 | 0 |
+
+La leyenda identifica Completed (morado) y Open (verde). La captura revisada confirma la evolución de 3 a 7 elementos completados del tablero; no se publica la captura de la interfaz privada. El gráfico nativo no permite agrupar por Status al seleccionar Time, por lo cual no identifica las franjas To Do, In Progress e In Review y no permite estimar WIP histórico por columna. Los cinco Issues de tareas abiertos del repositorio no forman parte del conjunto de siete elementos mostrado; no se cuentan como completados. El vínculo al gráfico requiere acceso al proyecto.
+
+En la interfaz examinada no apareció Iteration en el selector del eje X; Size aparece como campo de selección y no se confirmó un campo numérico de Story Points. Se conserva la estimación de 10 SP documentada en las Issues HU-01 a HU-03. Queda pendiente validar iteraciones, puntos y DoD, así como las fechas de transición a In Progress. Crear estos campos a futuro no reconstruye el historial que no se registró.
 
 ## 8. Conclusión
 
-La trazabilidad de las Issues permite medir cierre y volumen entregado administrativamente. La velocidad, Cycle Time y CFD oficiales quedan pendientes de completar con evidencia del tablero. Se recomienda mantener actualizados los cambios de estado durante el desarrollo y no registrar retrospectivamente historias ya terminadas.
+La trazabilidad de las Issues permite medir cierre y volumen entregado administrativamente. Se dispone de evidencia nativa de flujo abierto/completado en Projects. La velocidad de tres Sprints, el Cycle Time y el CFD por columnas siguen sin datos suficientes para su cálculo completo. Se recomienda mantener actualizados los cambios de estado durante el desarrollo y no registrar retrospectivamente historias ya terminadas.
 
 Ver [modelos SDLC y DevOps](SDLC_DEVOPS.md).

@@ -2,6 +2,7 @@ package co.uniajc.sate.service;
 
 import co.uniajc.sate.model.Estudiante;
 import co.uniajc.sate.persistence.EstudianteRepository;
+import co.uniajc.sate.service.exception.EstudianteNoEncontradoException;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -59,20 +60,24 @@ class EstudianteServiceTest {
 
     @Test
     void debeLanzarExcepcionSiEstudianteNoExiste() {
+        // Arrange
         when(repository.findById(99L))
                 .thenReturn(Optional.empty());
 
-        RuntimeException excepcion = assertThrows(
-                RuntimeException.class,
+        // Act
+        EstudianteNoEncontradoException excepcion = assertThrows(
+                EstudianteNoEncontradoException.class,
                 () -> estudianteService.buscar(99L)
         );
 
+        // Assert
         assertEquals(
                 "Estudiante no encontrado",
                 excepcion.getMessage()
         );
 
         verify(repository).findById(99L);
+        verifyNoInteractions(alertaService);
     }
 
     @Test

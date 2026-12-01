@@ -652,3 +652,4 @@ y deuda técnica.
 - [SDLC, CAMS y Clean Code](SDLC_DEVOPS.md)
 - [Checklist de Code Review](../.github/pull_request_template.md).
 - [CI de la integración de sesión 13](https://github.com/darwinvf2765/SATE-UNIAJC/actions/runs/46081164227) y [CD](https://github.com/darwinvf2765/SATE-UNIAJC/actions/runs/46081164187), ambos exitosos en `95a111d`.
+- [Staging simulado](despliegue.md#8-staging-simulado--sesión-15): arranque temporal del JAR y comprobación HTTP automatizada; resultado sujeto a ejecución del workflow.

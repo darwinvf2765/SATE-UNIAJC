@@ -2,6 +2,7 @@ package co.uniajc.sate.service;
 
 import co.uniajc.sate.model.Estudiante;
 import co.uniajc.sate.persistence.EstudianteRepository;
+import co.uniajc.sate.service.exception.EstudianteNoEncontradoException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,7 +27,7 @@ public class EstudianteService {
     public Estudiante buscar(Long id) {
         return repository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Estudiante no encontrado"));
+                        new EstudianteNoEncontradoException(id));
     }
 
     public Estudiante crear(Estudiante estudiante) {
