@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - master
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
@@ -44,6 +47,30 @@ jobs:
           echo "Artefacto JAR generado correctamente"
           ls -lh target/sate-uniajc-1.0.0.jar
 
+      - name: Despliegue simulado en staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/sate-staging"
+          cp target/sate-uniajc-1.0.0.jar "${RUNNER_TEMP}/sate-staging/app.jar"
+          cd "${RUNNER_TEMP}/sate-staging"
+          java -jar app.jar --server.address=127.0.0.1 --server.port=18080 > staging.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for intento in $(seq 1 60); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18080/index.html > /dev/null; then
+              echo "Staging simulado: aplicacion disponible por HTTP."
+              exit 0
+            fi
+            if ! kill -0 "$PID" 2>/dev/null; then
+              echo "El proceso Java finalizo antes de estar disponible."
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "La aplicacion no respondio dentro del plazo."
+          exit 1
+
       - name: Publicar artefacto para staging
         uses: actions/upload-artifact@v4
         with:
@@ -56,4 +83,5 @@ jobs:
         run: |
           echo "Pruebas y empaquetado completados."
           echo "El JAR esta disponible como artefacto de GitHub Actions."
-          echo "Despliegue real a staging: pendiente de configurar."
+          echo "Arranque y disponibilidad HTTP comprobados en staging simulado."
+          echo "Despliegue externo real: pendiente de configurar."

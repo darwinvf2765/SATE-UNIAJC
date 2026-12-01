@@ -76,7 +76,7 @@ El workflow de integración continua se encuentra en:
 
 `.github/workflows/ci.yml`
 
-El archivo `.github/workflows/cd.yml` corresponde al entregable de entrega continua solicitado en la Sesión 12 y debe implementarse por separado.
+El archivo [cd.yml](../.github/workflows/cd.yml) automatiza las pruebas, empaquetado, staging simulado y publicación del JAR. La ejecución remota debe confirmar el resultado de la simulación.
 
 ## 4. Entorno local implementado
 
@@ -114,3 +114,17 @@ https://github.com/darwinvf2765/SATE-UNIAJC/actions
 El diagrama representa los nodos Cliente, CI/CD, Servidor de Aplicación y Base de Datos solicitados en la guía.
 
 Se adaptó el ejemplo académico a Java 25 y la rama master, utilizados realmente por SATE-UNIAJC.
+
+## 8. Staging simulado — Sesión 15
+
+```mermaid
+flowchart LR
+    R[Runner GitHub Actions] --> J[JAR empaquetado]
+    J --> S[Directorio temporal de staging]
+    S --> A[Spring Boot en puerto 18080]
+    A --> H[(H2 en memoria)]
+    A --> C[Comprobación HTTP de index.html]
+    C --> P[Publicación del artefacto]
+```
+
+El workflow CD arranca el JAR en un directorio temporal del runner, en la interfaz loopback, y verifica una respuesta HTTP exitosa de la página pública. Si no inicia o no responde, el job falla. Se termina el proceso al salir del paso. No se utilizan datos de producción ni se publica una aplicación en Internet. La prueba de disponibilidad no sustituye pruebas funcionales o de seguridad.

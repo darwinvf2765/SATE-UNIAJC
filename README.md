@@ -284,7 +284,7 @@ La Sesión 12 de Ingeniería de Software I contempla UML dinámico, entrega cont
 
 El diagrama de despliegue diferencia el entorno local implementado de la infraestructura de staging propuesta.
 
-El workflow CD empaqueta la aplicación y publica el archivo JAR como artefacto. El despliegue en un servidor externo permanece pendiente de configuración.
+El workflow CD empaqueta la aplicación, comprueba el arranque y disponibilidad HTTP en staging simulado y publica el archivo JAR. El despliegue en un servidor externo permanece pendiente.
 
 ---
 
@@ -357,6 +357,7 @@ Archivo: `.github/workflows/cd.yml`
 - Ejecuta las pruebas automatizadas.
 - Empaqueta la aplicación Spring Boot.
 - Verifica la generación del archivo JAR.
+- Comprueba el arranque del JAR y disponibilidad HTTP en un entorno temporal del runner.
 - Publica el artefacto en GitHub Actions.
 
 La ejecución local exitosa de las pruebas no sustituye la verificación de los workflows en GitHub Actions.
