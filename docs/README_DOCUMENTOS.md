@@ -640,3 +640,15 @@ código fuente y de la documentación técnica.
 
 **Sesión 13:** Arquitectura evolutiva, patrones de diseño
 y deuda técnica.
+
+## 16. Entregables de las sesiones 14 y 15
+
+- [Team Charter](team_charter.md)
+- [Casos de uso y BDD](casos_uso.md)
+- [Modelo de dominio](modelo_dominio.md)
+- [Diagrama general de clases](diagrama_clases.md)
+- [Métricas ágiles](metricas.md)
+- [ADR-0002 — Repository y Factory](adr/0002-patrones-gof.md)
+- [SDLC, CAMS y Clean Code](SDLC_DEVOPS.md)
+- [Checklist de Code Review](../.github/pull_request_template.md).
+- [CI de la integración de sesión 13](https://github.com/darwinvf2765/SATE-UNIAJC/actions/runs/46081164227) y [CD](https://github.com/darwinvf2765/SATE-UNIAJC/actions/runs/46081164187), ambos exitosos en `95a111d`.

@@ -11,11 +11,9 @@
 
 ## 2. Estado
 
-**Propuesto (Proposed).**
+**Aceptado e integrado.**
 
-La decisión se encuentra implementada y validada mediante pruebas
-automatizadas locales. Está pendiente de revisión por parte del equipo,
-integración en la rama `master` y validación mediante CI/CD.
+La decisión fue implementada, revisada e integrada mediante el [PR #17](https://github.com/darwinvf2765/SATE-UNIAJC/pull/17) el 27/11/2026. Los workflows [CI](https://github.com/darwinvf2765/SATE-UNIAJC/actions/runs/46081164227) y [CD](https://github.com/darwinvf2765/SATE-UNIAJC/actions/runs/46081164187) finalizaron correctamente en `95a111d`. El despliegue real sigue pendiente.
 
 ## 3. Contexto
 
@@ -278,3 +276,4 @@ SATE-UNIAJC - Ingeniería de Software I
 
 Sesión 13 - Arquitectura Evolutiva, Patrón MVC y Registros
 de Decisiones de Arquitectura.
+
