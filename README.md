@@ -1,6 +1,9 @@
 
 # SATE-UNIAJC
 
+[![CI](https://github.com/darwinvf2765/SATE-UNIAJC/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/darwinvf2765/SATE-UNIAJC/actions/workflows/ci.yml)
+[![CD](https://github.com/darwinvf2765/SATE-UNIAJC/actions/workflows/cd.yml/badge.svg?branch=master)](https://github.com/darwinvf2765/SATE-UNIAJC/actions/workflows/cd.yml)
+
 **Sistema de Alertas Tempranas y Acompañamiento Estudiantil**
 
 **Institución:** Institución Universitaria Antonio José Camacho  
@@ -532,3 +535,16 @@ La integración de los cambios debe realizarse mediante revisión del código y 
 **Repositorio oficial:**
 
 https://github.com/darwinvf2765/SATE-UNIAJC
+
+## Entregables de las sesiones 14 y 15
+
+- [Team Charter](docs/team_charter.md)
+- [Casos de uso y BDD](docs/casos_uso.md)
+- [Modelo de dominio](docs/modelo_dominio.md)
+- [Diagrama general de clases](docs/diagrama_clases.md)
+- [Métricas ágiles](docs/metricas.md)
+- [ADR-0002 — Repository y Factory](docs/adr/0002-patrones-gof.md)
+- [SDLC, CAMS y Clean Code](docs/SDLC_DEVOPS.md)
+- [Checklist de Code Review](.github/pull_request_template.md).
+
+La medición de flujo distingue datos verificables de información pendiente de GitHub Projects. Se conserva la estructura Java existente justificada en los ADR. El despliegue de producción no forma parte de la evidencia actual.
