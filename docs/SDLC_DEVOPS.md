@@ -37,7 +37,7 @@ La Sesión 13 separó controladores de servicios en Estudiante y Dashboard, cent
 - Nombres: EstudianteService, EvaluadorInasistencia y crearAlerta indican su propósito.
 - SRP: DashboardService calcula indicadores; DashboardResponse representa la salida.
 - DRY/KISS: AlertaFactory concentra la construcción; no se agregan jerarquías innecesarias.
-- Excepciones: se detectó RuntimeException genérica al buscar un estudiante y captura genérica en el filtro JWT. Revisión puntual y pruebas, sin ocultar otras deudas.
+- Excepciones: EstudianteNoEncontradoException identifica el caso de ausencia y Spring MVC lo traduce a HTTP 404. El filtro JWT limita la captura a JwtException e IllegalArgumentException, sin silenciar fallos inesperados. Se actualiza la prueba de estudiante inexistente y se agregan dos pruebas del filtro. La ejecución remota debe confirmar los resultados.
 - AAA: preparar dependencias y datos, ejecutar método, comprobar resultados e interacciones. Véanse las pruebas existentes y el [plan](PLAN_PRUEBAS.md).
 
 La [plantilla de PR](../.github/pull_request_template.md) incorpora los cinco controles de la guía. El revisor debe comprobarlos antes de aprobar, no marcarlos automáticamente.

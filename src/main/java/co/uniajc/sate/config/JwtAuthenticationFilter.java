@@ -1,6 +1,7 @@
 package co.uniajc.sate.config;
 
 import co.uniajc.sate.service.JwtService;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -66,7 +67,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         .setAuthentication(authentication);
             }
 
-        } catch (Exception ignored) {
+        } catch (JwtException | IllegalArgumentException ignored) {
             // Token inválido o expirado.
             // Se deja que Spring Security determine el acceso.
         }
