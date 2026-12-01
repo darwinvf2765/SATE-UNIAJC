@@ -19,7 +19,7 @@
 |---|---|---|
 | Darwin Alexander Valencia Flor | @darwinvf2765 | Product Owner (PO) |
 | Juan David Rosero Guerrero | @JuanRGuerrero | Scrum Master (SM) |
-| Jeremy Andrey Agreda Rosero | @jere1927 | Developer |
+| Jeremy Andrey Agreda  | @jere1927 | Developer |
 
 ## Logo del proyecto
 
